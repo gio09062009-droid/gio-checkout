@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1d">
+  <meta name="description" content="Gio Checkout: tienda demostrativa con carrito y simulación de pagos. No procesa dinero real.">
+  <title>Gio Checkout — Tienda demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="demo-banner"><span class="demo-dot"></span> ENTORNO DE DEMOSTRACIÓN · NO SE REALIZAN COBROS REALES</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Gio Checkout inicio">
+      <span class="brand-mark">G</span>
+      <span>gio<span class="brand-light">checkout</span><small>PAYMENTS EXPERIENCE</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <a href="#catalogo">Tienda</a>
+      <a href="#como-funciona">Cómo funciona</a>
+    </nav>
+    <button class="cart-button" id="open-cart" type="button" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+      <span>Carrito</span><b id="cart-count">0</b>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> COMPRÁ SIMPLE. PROBÁ SEGURO.</div>
+        <h1>Una experiencia<br>de pago <em>sin vueltas.</em></h1>
+        <p>Explorá la tienda de demostración de Gio Checkout. Agregá productos, probá el checkout y conocé cómo funciona un flujo de pago.</p>
+        <a class="primary-link" href="#catalogo">Explorar productos <span>↗</span></a>
+        <div class="hero-note"><span class="shield">✓</span> Simulación segura · Sin datos bancarios reales</div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración decorativa de una tarjeta digital">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="glow"></div>
+        <div class="floating-chip">✦</div>
+        <div class="payment-card">
+          <div class="card-top"><span class="mini-brand"><i></i> gio.</span><span class="card-contactless">)))</span></div>
+          <div class="card-chip"><span></span><span></span><span></span><span></span></div>
+          <div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2026</div>
+          <div class="card-bottom"><span>GIO CHECKOUT DEMO</span><strong>DEMO</strong></div>
+        </div>
+        <div class="floating-pill"><span>↗</span> Checkout listo</div>
+        <div class="hero-caption">PAGOS DE PRUEBA, EXPERIENCIA REAL.</div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Características">
+      <div><span class="trust-icon">◇</span><span><b>Simple</b><small>Flujo intuitivo</small></span></div>
+      <div><span class="trust-icon">⌁</span><span><b>Transparente</b><small>Estados de prueba visibles</small></span></div>
+      <div><span class="trust-icon">⌑</span><span><b>Sin cobros</b><small>No mueve dinero real</small></span></div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="section-heading">
+        <div><div class="eyebrow">SELECCIÓN DE PRUEBA</div><h2>Explorá la tienda<span>.</span></h2><p>Productos ficticios para probar el recorrido de compra.</p></div>
+        <span class="sample-label">CATÁLOGO DE EJEMPLO</span>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="how-section" id="como-funciona">
+      <div class="how-intro"><div class="eyebrow">ASÍ DE FÁCIL</div><h2>De elegir a confirmar,<br><em>en pocos pasos.</em></h2><p>Este prototipo permite recorrer una compra completa sin ingresar números de tarjeta ni información financiera.</p></div>
+      <div class="steps">
+        <article><span>01</span><div><h3>Elegí tus productos</h3><p>Agregalos al carrito y revisá el total de tu pedido.</p></div></article>
+        <article><span>02</span><div><h3>Completá el checkout</h3><p>Usá datos ficticios para probar el formulario de compra.</p></div></article>
+        <article><span>03</span><div><h3>Probá un resultado</h3><p>Simulá una aprobación, un rechazo o un pago pendiente.</p></div></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">G</span><span>gio<span class="brand-light">checkout</span><small>PAYMENTS EXPERIENCE</small></span></a><p>Prototipo educativo · No es una pasarela de pagos real.</p><span>© 2026 Gio Web Studio</span></footer>
+
+  <div class="overlay" id="cart-overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-modal="true" role="dialog" hidden>
+    <div class="drawer-head"><div><span class="eyebrow">TU COMPRA</span><h2 id="cart-title">Carrito</h2></div><button class="icon-button" id="close-cart" aria-label="Cerrar carrito">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-empty" id="cart-empty"><span>◇</span><h3>Tu carrito está vacío</h3><p>Agregá algún producto para comenzar.</p><button class="text-button" id="continue-shopping">Ver productos →</button></div>
+    <div class="cart-summary" id="cart-summary"><div><span>Subtotal</span><b id="cart-subtotal">G. 0</b></div><div><span>Envío</span><b class="free-shipping">Gratis</b></div><div class="total-row"><span>Total</span><strong id="cart-total">G. 0</strong></div><button class="primary-button" id="go-checkout">Continuar al checkout <span>→</span></button><small>Simulación: no se realizará ningún cobro.</small></div>
+  </aside>
+
+  <div class="modal-wrap" id="checkout-modal" hidden>
+    <div class="modal-backdrop" data-close-checkout></div>
+    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <div class="modal-head"><div><span class="eyebrow">PASO FINAL</span><h2 id="checkout-title">Finalizar compra</h2></div><button class="icon-button" id="close-checkout" aria-label="Cerrar">×</button></div>
+      <div class="demo-warning"><span>ⓘ</span><p><b>Checkout de demostración.</b> No ingreses datos reales de tarjetas ni contraseñas. No se procesará dinero.</p></div>
+      <form id="checkout-form">
+        <label for="customer-name">Nombre de prueba</label><input id="customer-name" name="name" autocomplete="name" placeholder="Ej. Alex Demo" required maxlength="60">
+        <label for="customer-email">Correo de prueba</label><input id="customer-email" name="email" type="email" autocomplete="email" placeholder="alex@ejemplo.com" required maxlength="100">
+        <div class="form-divider"></div>
+        <span class="field-label">Método de pago simulado</span>
+        <label class="method-option"><input type="radio" name="method" value="Tarjeta de prueba" checked><span class="method-symbol">▤</span><span><b>Tarjeta de prueba</b><small>No solicita número ni datos bancarios</small></span><span class="radio-mark"></span></label>
+        <label class="method-option"><input type="radio" name="method" value="QR de demostración"><span class="method-symbol">▦</span><span><b>QR de demostración</b><small>Solo representa un método ficticio</small></span><span class="radio-mark"></span></label>
+        <label for="test-result">Resultado de la simulación</label>
+        <select id="test-result" name="result"><option value="approved">Pago aprobado (demo)</option><option value="rejected">Pago rechazado (demo)</option><option value="pending">Pago pendiente (demo)</option></select>
+        <div class="checkout-total"><span>Total de prueba</span><strong id="checkout-total">G. 0</strong></div>
+        <button class="primary-button full-button" type="submit" id="pay-button">Simular pago <span>→</span></button>
+        <p class="secure-note">◇ Entorno ficticio · No conecta con bancos ni procesadores.</p>
+      </form>
+      <div class="result-panel" id="result-panel" hidden aria-live="polite">
+        <div class="result-symbol" id="result-symbol">✓</div><h3 id="result-title">Resultado</h3><p id="result-message"></p><div class="order-reference" id="order-reference"></div><button class="primary-button full-button" id="finish-order">Volver a la tienda</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/payments.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
