@@ -2,12 +2,12 @@
   "use strict";
 
   const products = [
-    { id: "headphones", name: "Auriculares Nova", category: "Audio", description: "Para escuchar música, podcasts o lo que pinte.", price: 150000, emoji: "🎧", tag: "DE LOS FAVORITOS" },
-    { id: "watch", name: "Smartwatch Pulse", category: "Wearables", description: "Un reloj sencillo para acompañar tu rutina.", price: 225000, emoji: "⌚", tag: "PARA TODOS LOS DÍAS" },
-    { id: "speaker", name: "Parlante Mini", category: "Audio", description: "Un parlante chico para llevar de una habitación a otra.", price: 98000, emoji: "🔊", tag: "TAMAÑO MINI" },
-    { id: "keyboard", name: "Teclado Studio", category: "Accesorios", description: "Para escribir, estudiar o trabajar un rato.", price: 185000, emoji: "⌨️", tag: "PARA EL ESCRITORIO" },
-    { id: "camera", name: "Cámara Snap", category: "Tecnología", description: "Una cámara de ejemplo para tus próximas salidas.", price: 310000, emoji: "📷", tag: "RECIÉN LLEGADO" },
-    { id: "lamp", name: "Lámpara Aura", category: "Hogar", description: "Una luz cálida para el escritorio o la mesa de noche.", price: 125000, emoji: "💡", tag: "PARA CASA" }
+    { id: "headphones", name: "Auriculares Nova", category: "Audio", description: "Para escuchar música, podcasts o lo que pinte.", price: 150000, image: "https://images.unsplash.com/photo-1795265362187-ab9f4bdaa5ee?auto=format&fit=crop&w=1000&q=82", imageAlt: "Auriculares inalámbricos negros sobre una mesa de madera", tag: "DE LOS FAVORITOS" },
+    { id: "watch", name: "Smartwatch Pulse", category: "Wearables", description: "Un reloj sencillo para acompañar tu rutina.", price: 225000, image: "https://images.unsplash.com/photo-1434494493852-d1871af5c0a6?auto=format&fit=crop&w=1000&q=82", imageAlt: "Reloj inteligente negro usado en la muñeca", tag: "PARA TODOS LOS DÍAS" },
+    { id: "speaker", name: "Parlante Mini", category: "Audio", description: "Un parlante chico para llevar de una habitación a otra.", price: 98000, image: "https://images.unsplash.com/photo-1790013339698-d2f999a638eb?auto=format&fit=crop&w=1000&q=82", imageAlt: "Parlante portátil beige con cubierta de tela", tag: "TAMAÑO MINI" },
+    { id: "keyboard", name: "Teclado Studio", category: "Accesorios", description: "Para escribir, estudiar o trabajar un rato.", price: 185000, image: "https://images.unsplash.com/photo-1781120199829-824818a2383d?auto=format&fit=crop&w=1000&q=82", imageAlt: "Teclado mecánico verde y blanco sobre un escritorio", tag: "PARA EL ESCRITORIO" },
+    { id: "camera", name: "Cámara Snap", category: "Tecnología", description: "Una cámara de ejemplo para tus próximas salidas.", price: 310000, image: "https://images.unsplash.com/photo-1756334324139-b1e23f33cc03?auto=format&fit=crop&w=1000&q=82", imageAlt: "Cámara fotográfica compacta sobre una mesa de madera", tag: "RECIÉN LLEGADO" },
+    { id: "lamp", name: "Lámpara Aura", category: "Hogar", description: "Una luz cálida para el escritorio o la mesa de noche.", price: 125000, image: "https://images.unsplash.com/photo-1708931311324-9a8b2663918d?auto=format&fit=crop&w=1000&q=82", imageAlt: "Lámpara de escritorio sobre una mesa de madera", tag: "PARA CASA" }
   ];
 
   const $ = (selector) => document.querySelector(selector);
@@ -57,7 +57,7 @@
   function renderProducts() {
     grid.innerHTML = products.map((product) => `
       <article class="product-card">
-        <div class="product-visual"><span class="product-tag">${product.tag}</span><span class="product-emoji" aria-hidden="true">${product.emoji}</span></div>
+        <div class="product-visual"><img class="product-photo" src="${product.image}" alt="${product.imageAlt}" loading="lazy" decoding="async"><span class="product-tag">${product.tag}</span></div>
         <div class="product-info">
           <span class="product-category">${product.category}</span>
           <h3>${product.name}</h3>
@@ -73,7 +73,7 @@
     $("#cart-count").textContent = cartCount();
     $("#cart-items").innerHTML = entries.map(({ product, quantity }) => `
       <article class="cart-line">
-        <div class="cart-line-visual" aria-hidden="true">${product.emoji}</div>
+        <div class="cart-line-visual"><img src="${product.image}" alt="" loading="lazy"></div>
         <div><h4>${product.name}</h4><small>${money(product.price)} c/u</small>
           <div class="quantity"><button type="button" data-quantity="${product.id}" data-change="-1" aria-label="Quitar una unidad">−</button><span>${quantity}</span><button type="button" data-quantity="${product.id}" data-change="1" aria-label="Agregar una unidad">+</button></div>
         </div>
