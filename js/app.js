@@ -11,9 +11,9 @@
   ];
 
   const $ = (selector) => document.querySelector(selector);
-  const money = (value) => new Intl.NumberFormat("es-PY", {
-    style: "currency", currency: "PYG", maximumFractionDigits: 0
-  }).format(value).replace("PYG", "G.");
+  const money = (value) => "G. " + new Intl.NumberFormat("es-PY", {
+    maximumFractionDigits: 0
+  }).format(value);
 
   let cart = {};
   try {
@@ -122,7 +122,7 @@
     const button = event.target.closest("[data-add]");
     if (!button) return;
     const id = button.dataset.add;
-    cart[id] = (Number(cart[id]) || 0) + 1;
+    cart[id] = Math.min(99, (Number(cart[id]) || 0) + 1);
     saveCart();
     renderCart();
     showToast("Producto agregado al carrito");
@@ -134,7 +134,7 @@
     const id = button.dataset.quantity;
     const next = (Number(cart[id]) || 0) + Number(button.dataset.change);
     if (next <= 0) delete cart[id];
-    else cart[id] = next;
+    else cart[id] = Math.min(99, next);
     saveCart();
     renderCart();
   });
