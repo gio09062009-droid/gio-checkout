@@ -2,12 +2,12 @@
   "use strict";
 
   const products = [
-    { id: "headphones", name: "Auriculares Nova", category: "Audio", description: "Sonido envolvente para tu día a día.", price: 150000, emoji: "🎧", tag: "MÁS ELEGIDO" },
-    { id: "watch", name: "Smartwatch Pulse", category: "Wearables", description: "Tu actividad, siempre a mano.", price: 225000, emoji: "⌚", tag: "DESTACADO" },
-    { id: "speaker", name: "Parlante Mini", category: "Audio", description: "Pequeño tamaño, gran compañía.", price: 98000, emoji: "🔊", tag: "COMPACTO" },
-    { id: "keyboard", name: "Teclado Studio", category: "Accesorios", description: "Un espacio cómodo para crear.", price: 185000, emoji: "⌨️", tag: "PRODUCTIVIDAD" },
-    { id: "camera", name: "Cámara Snap", category: "Tecnología", description: "Guardá tus momentos favoritos.", price: 310000, emoji: "📷", tag: "NOVEDAD" },
-    { id: "lamp", name: "Lámpara Aura", category: "Hogar", description: "Luz suave para tus espacios.", price: 125000, emoji: "💡", tag: "DISEÑO" }
+    { id: "headphones", name: "Auriculares Nova", category: "Audio", description: "Para escuchar música, podcasts o lo que pinte.", price: 150000, emoji: "🎧", tag: "DE LOS FAVORITOS" },
+    { id: "watch", name: "Smartwatch Pulse", category: "Wearables", description: "Un reloj sencillo para acompañar tu rutina.", price: 225000, emoji: "⌚", tag: "PARA TODOS LOS DÍAS" },
+    { id: "speaker", name: "Parlante Mini", category: "Audio", description: "Un parlante chico para llevar de una habitación a otra.", price: 98000, emoji: "🔊", tag: "TAMAÑO MINI" },
+    { id: "keyboard", name: "Teclado Studio", category: "Accesorios", description: "Para escribir, estudiar o trabajar un rato.", price: 185000, emoji: "⌨️", tag: "PARA EL ESCRITORIO" },
+    { id: "camera", name: "Cámara Snap", category: "Tecnología", description: "Una cámara de ejemplo para tus próximas salidas.", price: 310000, emoji: "📷", tag: "RECIÉN LLEGADO" },
+    { id: "lamp", name: "Lámpara Aura", category: "Hogar", description: "Una luz cálida para el escritorio o la mesa de noche.", price: 125000, emoji: "💡", tag: "PARA CASA" }
   ];
 
   const $ = (selector) => document.querySelector(selector);
